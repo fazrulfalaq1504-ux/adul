@@ -1,298 +1,259 @@
-// Premium-Portfolio-30-Flavors.jsx
-// Single-file React component (Tailwind CSS assumed).
-// Instructions:
-// 1) Include Tailwind CSS in your app (or use CDN) and ensure this component is rendered in your React app.
-// 2) Replace PHONE_NUMBER constant with your WhatsApp number in international format (no +, e.g. 6281234567890).
-// 3) You may tweak product data, images, and styles as needed.
-
-import React, { useEffect, useRef, useState } from 'react';
-
-// === CONFIG ===
-const PHONE_NUMBER = 'REPLACE_WITH_YOUR_NUMBER'; // e.g. 6281234567890
-
-// 30 sample flavors (name, price, short description)
-const PRODUCTS = [
-  { id: 1, name: 'Mango Tango', price: 18000, desc: 'Segar & manis' },
-  { id: 2, name: 'Chocolate Dream', price: 20000, desc: 'Cokelat pekat' },
-  { id: 3, name: 'Strawberry Bliss', price: 18000, desc: 'Asam manis' },
-  { id: 4, name: 'Matcha Velvet', price: 22000, desc: 'Aroma matcha' },
-  { id: 5, name: 'Vanilla Cloud', price: 17000, desc: 'Lembut & creamy' },
-  { id: 6, name: 'Caramel Delight', price: 20000, desc: 'Gurih manis' },
-  { id: 7, name: 'Tropical Passion', price: 19000, desc: 'Campuran buah' },
-  { id: 8, name: 'Lychee Spark', price: 18000, desc: 'Segar eksotis' },
-  { id: 9, name: 'Blueberry Pop', price: 20000, desc: 'Berry segar' },
-  { id: 10, name: 'Hazelnut Luxe', price: 23000, desc: 'Rasa kacang' },
-  { id: 11, name: 'Pandan Harmony', price: 17000, desc: 'Aroma pandan' },
-  { id: 12, name: 'Lemon Zest', price: 16000, desc: 'Asam segar' },
-  { id: 13, name: 'Cinnamon Kiss', price: 18000, desc: 'Hangat & wangi' },
-  { id: 14, name: 'Coconut Breeze', price: 19000, desc: 'Tropical vibes' },
-  { id: 15, name: 'Espresso Shot', price: 20000, desc: 'Untuk penikmat kopi' },
-  { id: 16, name: 'Brown Sugar Boba', price: 24000, desc: 'Tren manis' },
-  { id: 17, name: 'Minty Fresh', price: 17000, desc: 'Segar dingin' },
-  { id: 18, name: 'Rose Petal', price: 21000, desc: 'Aroma bunga' },
-  { id: 19, name: 'Almond Crumble', price: 22000, desc: 'Crunchy' },
-  { id: 20, name: 'Black Sesame', price: 21000, desc: 'Rasa unik' },
-  { id: 21, name: 'Ginger Spark', price: 17000, desc: 'Hangat pedas' },
-  { id: 22, name: 'Orange Sunrise', price: 18000, desc: 'Vitamin C' },
-  { id: 23, name: 'Soursop Chill', price: 19000, desc: 'Eksotik' },
-  { id: 24, name: 'Yuzu Yummy', price: 20000, desc: 'Citrus Jepang' },
-  { id: 25, name: 'Honey Lavender', price: 23000, desc: 'Manis- floral' },
-  { id: 26, name: 'Cookie Monster', price: 21000, desc: 'Cookies & cream' },
-  { id: 27, name: 'Banana Caramel', price: 18000, desc: 'Klasik' },
-  { id: 28, name: 'Milo Overload', price: 20000, desc: 'Favorit anak' },
-  { id: 29, name: 'Cantaloupe Crush', price: 19000, desc: 'Melon segar' },
-  { id: 30, name: 'Sea Salt Coffee', price: 24000, desc: 'Kontras gurih' },
-];
-
-// Utility to format price
-const formatRupiah = (n) => {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' IDR';
-};
-
-export default function PremiumPortfolio() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    // Simple particle background
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
-
-    const particles = [];
-    const PARTICLE_COUNT = Math.min(100, Math.floor(w * h / 8000));
-
-    function rand(min, max) { return Math.random() * (max - min) + min; }
-
-    class Particle {
-      constructor() {
-        this.reset();
-      }
-      reset() {
-        this.x = rand(0, w);
-        this.y = rand(0, h);
-        this.vx = rand(-0.3, 0.3);
-        this.vy = rand(-0.6, 0.6);
-        this.size = rand(0.6, 3.2);
-        this.alpha = rand(0.2, 0.9);
-        this.phase = rand(0, Math.PI * 2);
-      }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy + Math.sin(this.phase) * 0.3;
-        this.phase += 0.01;
-        if (this.x < -10 || this.x > w + 10 || this.y < -10 || this.y > h + 10) this.reset();
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.globalAlpha = this.alpha;
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Premium Portfolio — 30 Rasa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CDN for convenience; replace with your build in production -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bg-1:#07080b; --bg-2:#14151a; --card:#0f1721;
+      --accent1:#ff6b6b; --accent2:#ffd166; --glass: rgba(255,255,255,0.04);
     }
+    html,body,#app{height:100%;}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background: linear-gradient(180deg,var(--bg-1),var(--bg-2)); color:#e6eef8;}
 
-    function init() {
-      particles.length = 0;
-      for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
-    }
+    /* Glitch title */
+    .glitch{position:relative;font-weight:800;letter-spacing:0.6px}
+    .glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;}
+    .glitch::before{color:var(--accent1);mix-blend-mode:screen;opacity:0.85;animation:gl1 2.4s infinite linear alternate-reverse}
+    .glitch::after{color:var(--accent2);mix-blend-mode:screen;opacity:0.7;animation:gl2 3s infinite linear alternate-reverse}
+    @keyframes gl1{0%{transform:translate(0,0)}25%{transform:translate(-4px,-3px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,2px)}100%{transform:translate(0,0)}}
+    @keyframes gl2{0%{transform:translate(0,0)}20%{transform:translate(3px,2px)}40%{transform:translate(-3px,1px)}60%{transform:translate(2px,-2px)}100%{transform:translate(0,0)}}
 
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      init();
-    }
+    /* Card styles */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); border-radius:14px; padding:18px; transition:transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms}
+    .card:hover{box-shadow: 0 20px 40px rgba(2,6,23,0.6);}
 
-    function animate() {
-      ctx.clearRect(0, 0, w, h);
-      // gradient background for subtle 3D feel
-      const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, 'rgba(10,12,20,0.9)');
-      g.addColorStop(1, 'rgba(22,23,30,0.9)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
+    /* small floating logo */
+    .float-logo{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#06b6d4);box-shadow:0 10px 30px rgba(12,12,20,0.6)}
+    .animate-float{animation:floaty 5s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 
-      // draw particles
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      particles.forEach(p => { p.update(); p.draw(); });
+    /* subtle glint */
+    .glint{position:relative;overflow:hidden}
+    .glint::after{content:'';position:absolute;left:-40%;top:-10%;width:50%;height:120%;transform:rotate(20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);opacity:0.7;animation:glint 3s infinite}
+    @keyframes glint{0%{left:-60%}100%{left:140%}}
 
-      requestAnimationFrame(animate);
-    }
+    /* responsive canvas cover */
+    #particles{position:fixed;inset:0;z-index:0}
+    .content{position:relative;z-index:10}
 
-    init();
+    /* input style */
+    .input-glow{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:inherit}
 
-    window.addEventListener('resize', resize);
-    animate();
+    /* product image placeholder */
+    .img-3d{width:96px;height:96px;border-radius:999px;background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));box-shadow:0 8px 30px rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center}
 
-    return () => window.removeEventListener('resize', resize);
-  }, []);
+    /* grid */
+    @media (min-width:1024px){ .grid-cols-responsive{grid-template-columns:repeat(3,minmax(0,1fr))} }
+    @media (min-width:640px) and (max-width:1023px){ .grid-cols-responsive{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media (max-width:639px){ .grid-cols-responsive{grid-template-columns:repeat(1,minmax(0,1fr))} }
 
-  // Card tilt logic
-  function useTilt(active = true) {
-    const ref = useRef(null);
+    /* WA button */
+    .wa-btn{background:linear-gradient(90deg,#25D366,#128C7E);padding:10px 14px;border-radius:10px;display:inline-flex;gap:8px;align-items:center}
 
-    useEffect(() => {
-      if (!ref.current || !active) return;
-      const el = ref.current;
-      function handleMove(e) {
-        const rect = el.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const rotateY = (px - 0.5) * 12; // degrees
-        const rotateX = (py - 0.5) * -12;
-        el.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-      }
-      function handleLeave() { el.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)'; }
-      el.addEventListener('mousemove', handleMove);
-      el.addEventListener('mouseleave', handleLeave);
-      return () => {
-        el.removeEventListener('mousemove', handleMove);
-        el.removeEventListener('mouseleave', handleLeave);
-      };
-    }, [active]);
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div id="app" class="content min-h-screen">
+    <nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl glitch" data-text="FLAVOR SHOP">FLAVOR SHOP</div>
+        <div class="text-sm opacity-80">Premium Portfolio — 30 Rasa</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <input id="search" type="search" placeholder="Cari rasa..." class="input-glow" />
+        <a id="wa-header" class="wa-btn text-sm" target="_blank" rel="noreferrer">Hubungi via WhatsApp</a>
+      </div>
+    </nav>
 
-    return ref;
-  }
-
-  const [query, setQuery] = useState('');
-
-  const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
-
-  return (
-    <div className="relative min-h-screen text-white overflow-hidden font-sans">
-      <canvas ref={canvasRef} className="fixed inset-0 w-full h-full -z-10" />
-
-      {/* top nav */}
-      <header className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div className="text-2xl font-extrabold tracking-tight glitch" data-text="FLAVOR">FLAVOR</div>
-          <div className="text-sm opacity-70">Premium Menu — 30 Rasa</div>
-        </div>
-        <div className="flex items-center gap-4">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari rasa..."
-            className="bg-white/6 backdrop-blur-sm px-3 py-2 rounded-md text-black placeholder:opacity-60"
-          />
-          <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-md bg-green-600/90 hover:bg-green-700 transition">Hubungi via WA</a>
-        </div>
+    <main class="max-w-7xl mx-auto px-6 pb-16">
+      <header class="mb-8">
+        <h1 class="text-4xl font-extrabold">Jualan 30 Rasa Makanan & Minuman — <span class="text-accent">Premium</span></h1>
+        <p class="text-lg mt-2 opacity-80">Tampilan modern, efek partikel di background, kartu 3D interaktif, tombol beli langsung ke WhatsApp dengan pesan pra-isi.</p>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 pb-24">
-        <section className="mt-8 grid md:grid-cols-3 grid-cols-1 gap-8">
-          <div className="col-span-2">
-            <h1 className="text-4xl font-bold mb-2">Jualan 30 Rasa Makanan & Minuman</h1>
-            <p className="mb-6 text-lg opacity-80">Desain premium untuk menampilkan varian rasa mu dengan tombol beli yang langsung membuka chat WhatsApp. Background partikel, efek glitch di judul, dan kartu produk 3D interaktif.</p>
+      <section class="grid gap-6 lg:grid-cols-3 grid-cols-1">
+        <div class="lg:col-span-2">
+          <div class="grid gap-6 grid-cols-responsive">
+            <!-- product cards injected by JS -->
+          </div>
+        </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map(product => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+        <aside class="p-6 bg-[rgba(255,255,255,0.02)] rounded-2xl border border-white/6 backdrop-blur-sm">
+          <h3 class="text-xl font-semibold mb-3">Ringkasan Paket</h3>
+          <ul class="text-sm opacity-90 space-y-2">
+            <li>• 30 rasa siap jual</li>
+            <li>• Tombol beli via WhatsApp dengan pesan pra-isi</li>
+            <li>• Background partikel & efek glitch</li>
+            <li>• Layout responsive, modern & premium</li>
+          </ul>
+          <div class="mt-6">
+            <a id="order-now" class="inline-block px-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-yellow-400 font-semibold text-black" target="_blank" rel="noreferrer">Pesan Sekarang</a>
+          </div>
+        </aside>
+      </section>
+
+    </main>
+
+    <footer class="text-center pb-8 opacity-70">© <span id="year"></span> Flavor Shop — Premium Portfolio</footer>
+
+    <div class="fixed right-6 bottom-6">
+      <div class="float-logo animate-float">FP</div>
+    </div>
+  </div>
+
+  <script>
+    // ==== CONFIG: ganti nomor WA di sini (format internasional tanpa +) ==== 
+    const PHONE_NUMBER = 'REPLACE_WITH_YOUR_NUMBER'; // contoh: 6281234567890
+
+    // ==== DATA: 30 produk ==== 
+    const PRODUCTS = [
+      {id:1,name:'Mango Tango',price:18000,desc:'Segar & manis'},
+      {id:2,name:'Chocolate Dream',price:20000,desc:'Cokelat pekat'},
+      {id:3,name:'Strawberry Bliss',price:18000,desc:'Asam manis'},
+      {id:4,name:'Matcha Velvet',price:22000,desc:'Aroma matcha'},
+      {id:5,name:'Vanilla Cloud',price:17000,desc:'Lembut & creamy'},
+      {id:6,name:'Caramel Delight',price:20000,desc:'Gurih manis'},
+      {id:7,name:'Tropical Passion',price:19000,desc:'Campuran buah'},
+      {id:8,name:'Lychee Spark',price:18000,desc:'Segar eksotis'},
+      {id:9,name:'Blueberry Pop',price:20000,desc:'Berry segar'},
+      {id:10,name:'Hazelnut Luxe',price:23000,desc:'Rasa kacang'},
+      {id:11,name:'Pandan Harmony',price:17000,desc:'Aroma pandan'},
+      {id:12,name:'Lemon Zest',price:16000,desc:'Asam segar'},
+      {id:13,name:'Cinnamon Kiss',price:18000,desc:'Hangat & wangi'},
+      {id:14,name:'Coconut Breeze',price:19000,desc:'Tropical vibes'},
+      {id:15,name:'Espresso Shot',price:20000,desc:'Untuk penikmat kopi'},
+      {id:16,name:'Brown Sugar Boba',price:24000,desc:'Tren manis'},
+      {id:17,name:'Minty Fresh',price:17000,desc:'Segar dingin'},
+      {id:18,name:'Rose Petal',price:21000,desc:'Aroma bunga'},
+      {id:19,name:'Almond Crumble',price:22000,desc:'Crunchy'},
+      {id:20,name:'Black Sesame',price:21000,desc:'Rasa unik'},
+      {id:21,name:'Ginger Spark',price:17000,desc:'Hangat pedas'},
+      {id:22,name:'Orange Sunrise',price:18000,desc:'Vitamin C'},
+      {id:23,name:'Soursop Chill',price:19000,desc:'Eksotik'},
+      {id:24,name:'Yuzu Yummy',price:20000,desc:'Citrus Jepang'},
+      {id:25,name:'Honey Lavender',price:23000,desc:'Manis- floral'},
+      {id:26,name:'Cookie Monster',price:21000,desc:'Cookies & cream'},
+      {id:27,name:'Banana Caramel',price:18000,desc:'Klasik'},
+      {id:28,name:'Milo Overload',price:20000,desc:'Favorit anak'},
+      {id:29,name:'Cantaloupe Crush',price:19000,desc:'Melon segar'},
+      {id:30,name:'Sea Salt Coffee',price:24000,desc:'Kontras gurih'}
+    ];
+
+    // helper
+    function formatRupiah(n){ return n.toLocaleString('id-ID') + ' IDR'; }
+
+    // inject year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // set header WA link
+    const waHeader = document.getElementById('wa-header');
+    waHeader.href = `https://wa.me/${PHONE_NUMBER}`;
+    waHeader.textContent = 'Hubungi via WhatsApp';
+
+    const orderNow = document.getElementById('order-now');
+    orderNow.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent('Halo, saya ingin memesan beberapa produk')}`;
+
+    // render products
+    function renderProducts(list){
+      const container = document.querySelector('main .grid > div > .grid');
+      container.innerHTML = '';
+      list.forEach(p => {
+        const el = document.createElement('article');
+        el.className = 'card glint';
+        el.style.display = 'flex';
+        el.style.flexDirection = 'column';
+
+        el.innerHTML = `
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="img-3d" aria-hidden>
+              <div style="width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,#ff8fab,#ffd166);box-shadow:0 8px 24px rgba(2,6,23,0.6)"></div>
+            </div>
+            <div style="flex:1">
+              <h4 class="text-lg font-semibold">${p.name}</h4>
+              <p class="text-sm opacity-80">${p.desc}</p>
+            </div>
+            <div style="text-align:right;min-width:100px">
+              <div class="font-bold text-lg">${formatRupiah(p.price)}</div>
+              <div class="text-sm opacity-70">/pcs</div>
             </div>
           </div>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <a class="wa-btn" href="https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent('Halo saya mau pesan: ' + p.name + ' - ' + formatRupiah(p.price))}" target="_blank" rel="noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.372 0 0 5.373 0 12c0 2.11.55 4.09 1.59 5.84L0 24l6.4-1.62A11.93 11.93 0 0 0 12 24c6.627 0 12-5.373 12-12 0-3.2-1.24-6.18-3.48-8.52zM12 21.5c-1.14 0-2.26-.2-3.32-.58l-.24-.08-3.79.96.97-3.72-.07-.24A9.5 9.5 0 1 1 21.5 12 9.49 9.49 0 0 1 12 21.5z"/></svg>
+              <span>Beli via WA</span>
+            </a>
+            <button class="px-4 py-2 rounded-lg border border-white/6" onclick="alert('Ditambahkan ke keranjang (demo)')">Keranjang</button>
+          </div>
+        `;
 
-          <aside className="p-6 bg-white/3 rounded-2xl backdrop-blur-sm h-fit">
-            <h3 className="text-xl font-semibold mb-3">Ringkasan Paket</h3>
-            <ul className="space-y-2 text-sm opacity-90">
-              <li>• 30 pilihan rasa siap jual</li>
-              <li>• Tombol beli (WhatsApp) dengan pesan pra-isi</li>
-              <li>• Background partikel & efek glitch</li>
-              <li>• Tampilan modern, responsif & 3D hover</li>
-            </ul>
-            <div className="mt-6">
-              <a href={`https://wa.me/${PHONE_NUMBER}?text=Halo%20saya%20ingin%20memesan%20produk`} target="_blank" rel="noreferrer" className="inline-block px-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-yellow-400 font-semibold text-black">Pesan Sekarang</a>
-            </div>
-          </aside>
-        </section>
-      </main>
+        // tilt effect
+        addTilt(el);
 
-      <footer className="text-center pb-8 opacity-80">© {new Date().getFullYear()} Flavor Shop — Buat portofolio premium untuk jualan</footer>
+        container.appendChild(el);
+      });
+    }
 
-      {/* small floating 3D logo */}
-      <div className="fixed right-6 bottom-6">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 shadow-2xl transform-gpu animate-float flex items-center justify-center">FP</div>
-      </div>
+    // initial render
+    document.addEventListener('DOMContentLoaded', function(){ renderProducts(PRODUCTS); });
 
-      {/* styles */}
-      <style jsx>{`
-        .glitch{
-          position:relative;
-          color: white;
-          font-size: 1.5rem;
-          text-transform: uppercase;
-        }
-        .glitch::before, .glitch::after{
-          content: attr(data-text);
-          position:absolute;
-          left:0; top:0;
-          width:100%;
-          height:100%;
-          opacity:0.8;
-          clip-path: inset(0 0 0 0);
-        }
-        .glitch::before{
-          animation: glitchTop 2.5s infinite linear alternate-reverse;
-          color: #ff0080;
-          mix-blend-mode: screen;
-        }
-        .glitch::after{
-          animation: glitchBottom 3s infinite linear alternate-reverse;
-          color: #00eaff;
-          mix-blend-mode: screen;
-        }
-        @keyframes glitchTop{
-          0% { transform: translate(0) skew(0deg); }
-          20% { transform: translate(-2px, -2px) skew(-1deg); }
-          40% { transform: translate(2px, -1px) skew(1deg); }
-          60% { transform: translate(-1px, 2px) skew(-0.5deg); }
-          100% { transform: translate(0); }
-        }
-        @keyframes glitchBottom{
-          0% { transform: translate(0) skew(0deg); }
-          20% { transform: translate(2px, 2px) skew(1deg); }
-          40% { transform: translate(-2px, 1px) skew(-1deg); }
-          60% { transform: translate(1px, -2px) skew(0.5deg); }
-          100% { transform: translate(0); }
-        }
-        .animate-float{ animation: float 6s ease-in-out infinite; }
-        @keyframes float{ 0%{ transform: translateY(0);}50%{ transform: translateY(-8px);}100%{ transform: translateY(0);} }
-      `}</style>
-    </div>
-  );
-}
+    // search
+    document.getElementById('search').addEventListener('input', function(e){
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      renderProducts(filtered);
+    });
 
-function ProductCard({ product }) {
-  const ref = useTilt(true);
-  const waText = encodeURIComponent(`Halo, saya mau pesan: ${product.name} - ${formatRupiah(product.price)}`);
-  const waLink = `https://wa.me/${PHONE_NUMBER}?text=${waText}`;
+    // ==== simple tilt (3D) for card elements ==== 
+    function addTilt(el){
+      el.addEventListener('mousemove', function(ev){
+        const rect = el.getBoundingClientRect();
+        const px = (ev.clientX - rect.left) / rect.width;
+        const py = (ev.clientY - rect.top) / rect.height;
+        const rotateY = (px - 0.5) * 10; // deg
+        const rotateX = (py - 0.5) * -10;
+        el.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = 'perspective(900px) rotateX(0) rotateY(0) scale(1)'; });
+    }
 
-  return (
-    <article ref={ref} className="relative rounded-2xl p-4 bg-gradient-to-br from-white/6 to-white/3 backdrop-blur-md shadow-xl border border-white/6 transform transition-transform will-change-transform">
-      <div className="h-40 rounded-lg bg-[linear-gradient(135deg,#222428,rgba(255,255,255,0.03))] flex items-center justify-center overflow-hidden">
-        {/* placeholder 3D-looking circle */}
-        <div className="w-28 h-28 rounded-full bg-gradient-to-br from-pink-500/70 to-yellow-400/70 transform-gpu rotate-6 shadow-2xl" />
-      </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div>
-          <h4 className="font-semibold text-lg">{product.name}</h4>
-          <p className="text-sm opacity-80">{product.desc}</p>
-        </div>
-        <div className="text-right">
-          <div className="text-lg font-bold">{formatRupiah(product.price)}</div>
-          <div className="text-sm opacity-70">/pcs</div>
-        </div>
-      </div>
+    // ==== particle background (canvas) ====
+    (function(){
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = innerWidth;
+      let h = canvas.height = innerHeight;
+      const particles = [];
+      const COUNT = Math.min(140, Math.floor(w*h/7000));
 
-      <div className="mt-4 flex gap-3">
-        <a href={waLink} target="_blank" rel="noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-green-600/95 hover:scale-105 transition">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.372 0 0 5.373 0 12c0 2.11.55 4.09 1.59 5.84L0 24l6.4-1.62A11.93 11.93 0 0 0 12 24c6.627 0 12-5.373 12-12 0-3.2-1.24-6.18-3.48-8.52zM12 21.5c-1.14 0-2.26-.2-3.32-.58l-.24-.08-3.79.96.97-3.72-.07-.24A9.5 9.5 0 1 1 21.5 12 9.49 9.49 0 0 1 12 21.5z"/></svg>
-          Beli via WA
-        </a>
-        <button onClick={() => alert('Ditambahkan ke keranjang (demo)') } className="px-4 py-2 rounded-lg border border-white/10">Keranjang</button>
-      </div>
+      function rand(a,b){return Math.random()*(b-a)+a}
+      class P{ constructor(){this.reset()} reset(){this.x=rand(0,w);this.y=rand(0,h);this.vx=rand(-0.4,0.4);this.vy=rand(-0.6,0.6);this.r=rand(0.6,3.6);this.a=rand(0.15,0.9);this.phase=rand(0,Math.PI*2)} update(){this.x+=this.vx;this.y+=this.vy+Math.sin(this.phase)*0.4;this.phase+=0.01; if(this.x<-20||this.x>w+20||this.y<-20||this.y>h+20) this.reset()} draw(){ctx.beginPath();ctx.globalAlpha=this.a;ctx.fillStyle='white';ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill();}}
 
-      {/* subtle glint */}
-      <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-20" style={{background: 'linear-gradient(120deg, rgba(255,255,255,0.03), rgba(255,255,255,0.0) 40%)'}} />
-    </article>
-  );
-}
+      function init(){particles.length=0; for(let i=0;i<COUNT;i++)particles.push(new P())}
+      function resize(){w=canvas.width=innerWidth; h=canvas.height=innerHeight; init();}
+      function loop(){ ctx.clearRect(0,0,w,h); // gradient overlay
+        const g = ctx.createLinearGradient(0,0,w,h);
+        g.addColorStop(0,'rgba(8,10,15,0.6)'); g.addColorStop(1,'rgba(18,18,26,0.6)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+        particles.forEach(p=>{p.update();p.draw()});
+        requestAnimationFrame(loop);
+      }
+      init(); window.addEventListener('resize',resize); loop();
+    })();
+
+    // small accessibility: if PHONE_NUMBER not replaced, show alert on WA click
+    if(PHONE_NUMBER === 'REPLACE_WITH_YOUR_NUMBER'){
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          e.preventDefault(); alert('Silakan ganti nilai PHONE_NUMBER di script HTML dengan nomor WhatsApp Anda dalam format internasional tanpa tanda + (contoh: 6281234567890)');
+        });
+      });
+    }
+
+  </script>
+</body>
+</html>
